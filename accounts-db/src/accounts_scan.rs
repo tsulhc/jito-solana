@@ -433,7 +433,8 @@ mod tests {
     #[test]
     fn test_is_bank_removed_stays_true() {
         let tracker = ScanTracker::default();
-        let mut guard = ScanGuard::try_new(&tracker, BankId::new(1), || 10).unwrap();
+        let mut guard =
+            ScanGuard::try_new(&tracker, BankId::new(1), || 10, ScanOrigin::Other).unwrap();
         assert!(!guard.is_bank_removed());
 
         tracker.mark_banks_removed([BankId::new(1)]);

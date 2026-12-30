@@ -184,12 +184,12 @@ impl PullMetrics {
     pub fn record_accounts_scan_complete(&self, origin: ScanOrigin) {
         let _ =
             self.accounts_scan_active
-                .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |value| {
+                .try_update(Ordering::Relaxed, Ordering::Relaxed, |value| {
                     value.checked_sub(1)
                 });
         self.accounts_scan_completed_total
             .fetch_add(1, Ordering::Relaxed);
-        let _ = self.scan_origin_active[origin.slot()].fetch_update(
+        let _ = self.scan_origin_active[origin.slot()].try_update(
             Ordering::Relaxed,
             Ordering::Relaxed,
             |value| value.checked_sub(1),
@@ -214,7 +214,7 @@ impl PullMetrics {
     pub fn record_rpc_completion(&self, slot: usize, duration: Duration, success: Option<bool>) {
         if let Some(counter) = self.rpc_duration_micros.get(slot) {
             let micros = u64::try_from(duration.as_micros()).unwrap_or(u64::MAX);
-            let _ = counter.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |value| {
+            let _ = counter.try_update(Ordering::Relaxed, Ordering::Relaxed, |value| {
                 Some(value.saturating_add(micros))
             });
         }
@@ -231,7 +231,7 @@ impl PullMetrics {
 
     pub fn finish_rpc_request(&self, slot: usize) {
         if let Some(counter) = self.rpc_in_flight_by_method.get(slot) {
-            let _ = counter.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |value| {
+            let _ = counter.try_update(Ordering::Relaxed, Ordering::Relaxed, |value| {
                 value.checked_sub(1)
             });
         }

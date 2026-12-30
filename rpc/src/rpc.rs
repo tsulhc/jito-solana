@@ -76,7 +76,9 @@ use {
         bank_forks::BankForks,
         commitment::{BlockCommitmentArray, BlockCommitmentCache},
         epoch_stakes::{BLSPubkeyStakeEntry, VersionedEpochStakes},
-        non_circulating_supply::{NonCirculatingSupply, calculate_non_circulating_supply_with_abort},
+        non_circulating_supply::{
+            NonCirculatingSupply, calculate_non_circulating_supply_with_abort,
+        },
         prioritization_fee_cache::PrioritizationFeeCache,
         stake_utils,
     },

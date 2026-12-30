@@ -872,6 +872,7 @@ fn test_scan_accounts_stays_aborted_across_steps() {
             }
         },
         &ScanConfig::default(),
+        ScanOrigin::Other,
     );
     assert_eq!(result, Err(ScanError::SlotRemoved { slot: 2, bank_id }));
     assert_eq!(visited, 1);
@@ -2067,6 +2068,7 @@ fn test_index_scan_accounts_excluded_key_does_full_scan() {
                 found_accounts.insert(*account.unwrap().0);
             },
             &ScanConfig::default(),
+            ScanOrigin::Other,
         )
         .unwrap();
     assert!(used_index);
@@ -2083,6 +2085,7 @@ fn test_index_scan_accounts_excluded_key_does_full_scan() {
                 found_accounts.insert(*account.unwrap().0);
             },
             &ScanConfig::default(),
+            ScanOrigin::Other,
         )
         .unwrap();
     assert!(!used_index);

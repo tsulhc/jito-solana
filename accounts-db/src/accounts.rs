@@ -1685,7 +1685,7 @@ mod tests {
         let abort = Arc::new(AtomicBool::new(true));
         let result = accounts.load_largest_accounts(
             &Ancestors::from(vec![0]),
-            0,
+            BankId::new(0),
             1,
             &HashSet::new(),
             AccountAddressFilter::Exclude,
@@ -1749,7 +1749,7 @@ mod tests {
         let visited = AtomicUsize::new(0);
         let result = accounts.load_by_index_key_with_filter_with_abort(
             &Ancestors::from(vec![0]),
-            0,
+            BankId::new(0),
             &IndexKey::ProgramId(stake_program_id),
             |_account| {
                 if visited.fetch_add(1, Ordering::Relaxed) == 0 {
