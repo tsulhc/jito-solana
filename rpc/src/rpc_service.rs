@@ -1533,7 +1533,6 @@ mod tests {
     #[test]
     fn test_json_rpc_listener_does_not_serve_metrics() {
         let ledger_path = get_tmp_ledger_path_auto_delete!();
-        let blockstore = Arc::new(Blockstore::open(ledger_path.path()).unwrap());
         let bank_forks = create_bank_forks();
         let optimistically_confirmed_bank =
             OptimisticallyConfirmedBank::locked_from_bank_forks_root(&bank_forks);
@@ -1541,7 +1540,8 @@ mod tests {
             ledger_path.path().to_path_buf(),
             None,
             bank_forks,
-            RpcHealth::stub(optimistically_confirmed_bank, blockstore),
+            RpcHealth::stub(optimistically_confirmed_bank),
+            false,
         );
         let request = hyper::Request::builder()
             .method(hyper::Method::GET)

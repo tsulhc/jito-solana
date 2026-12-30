@@ -127,7 +127,7 @@ use {
 };
 #[cfg(test)]
 use {
-    solana_clock::BankId,
+    solana_accounts_db::bank_id::BankId,
     solana_gossip::contact_info::ContactInfo,
     solana_ledger::get_tmp_ledger_path,
     solana_net_utils::SocketAddrSpace,
