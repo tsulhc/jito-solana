@@ -346,8 +346,10 @@ mod tests {
     fn test_scan_guard_refcounts_same_root() {
         let tracker = ScanTracker::default();
 
-        let guard1 = ScanGuard::try_new(&tracker, BankId::new(0), || 10, ScanOrigin::Other).unwrap();
-        let guard2 = ScanGuard::try_new(&tracker, BankId::new(0), || 10, ScanOrigin::Other).unwrap();
+        let guard1 =
+            ScanGuard::try_new(&tracker, BankId::new(0), || 10, ScanOrigin::Other).unwrap();
+        let guard2 =
+            ScanGuard::try_new(&tracker, BankId::new(0), || 10, ScanOrigin::Other).unwrap();
         assert_eq!(tracker.active_scans.load(Ordering::Relaxed), 2);
         assert_eq!(
             *tracker.ongoing_scan_roots.read().unwrap().get(&10).unwrap(),
@@ -367,7 +369,8 @@ mod tests {
         let tracker = ScanTracker::default();
 
         let guard1 = ScanGuard::try_new(&tracker, BankId::new(0), || 5, ScanOrigin::Other).unwrap();
-        let guard2 = ScanGuard::try_new(&tracker, BankId::new(0), || 15, ScanOrigin::Other).unwrap();
+        let guard2 =
+            ScanGuard::try_new(&tracker, BankId::new(0), || 15, ScanOrigin::Other).unwrap();
         assert_eq!(tracker.active_scans.load(Ordering::Relaxed), 2);
         assert_eq!(tracker.min_ongoing_scan_root(), Some(5));
 
@@ -416,7 +419,8 @@ mod tests {
         let tracker = ScanTracker::default();
         let mut guard_on_removed_bank =
             ScanGuard::try_new(&tracker, BankId::new(1), || 10, ScanOrigin::Other).unwrap();
-        let mut guard_on_other_bank = ScanGuard::try_new(&tracker, BankId::new(2), || 10, ScanOrigin::Other).unwrap();
+        let mut guard_on_other_bank =
+            ScanGuard::try_new(&tracker, BankId::new(2), || 10, ScanOrigin::Other).unwrap();
         assert!(!guard_on_removed_bank.is_bank_removed());
         assert!(!guard_on_other_bank.is_bank_removed());
 
